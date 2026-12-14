@@ -13,7 +13,7 @@
       <header class="hero">
         <p class="eyebrow">Sequence picker</p>
         <h1>Pick an order</h1>
-        <p class="lede">Choose who is in this round, then spin. Each stop takes one name off the wheel and adds it to the order.</p>
+        <p class="lede">Choose who is in this round, then click the wheel to spin. Each stop takes one name off the wheel and adds it to the order.</p>
       </header>
 
       <section class="layout">
@@ -47,8 +47,9 @@
         <section class="panel stage">
           <p class="status" id="status">Ready to pick 1st</p>
           <div class="wheel-wrap">
-            <canvas id="wheel" width="640" height="640" aria-label="Spinning wheel"></canvas>
+            <canvas id="wheel" width="640" height="640" role="button" tabindex="0" aria-label="Click the wheel to spin"></canvas>
           </div>
+          <p class="wheel-hint" id="wheel-hint">Click the wheel to spin</p>
           <p class="now" id="now" aria-live="polite"></p>
         </section>
 

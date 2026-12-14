@@ -246,6 +246,8 @@ function updateControls() {
   presetBtn.disabled = busy;
   pasteBtn.disabled = busy;
   nameInput.disabled = busy;
+  canvas.classList.toggle("busy", busy);
+  canvas.setAttribute("aria-disabled", busy ? "true" : "false");
 
   if (selected.length < 2) {
     hintEl.textContent = "Select at least two names.";
@@ -537,12 +539,31 @@ generateBtn.addEventListener("click", () => {
   generateOrder();
 });
 
-spinBtn.addEventListener("click", async () => {
+async function spinFromControl() {
+  if (state.spinning || state.auto) return;
+  if (state.done) resetWheel();
+  if (selectedNames().length < 2) return;
   if (!state.sequence.length) {
     state.remaining = selectedNames();
+    state.wheelNames = state.remaining.slice();
     state.done = false;
   }
   await spinOnce();
+}
+
+spinBtn.addEventListener("click", () => {
+  spinFromControl();
+});
+
+canvas.addEventListener("click", () => {
+  spinFromControl();
+});
+
+canvas.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    spinFromControl();
+  }
 });
 
 resetBtn.addEventListener("click", () => resetWheel());
