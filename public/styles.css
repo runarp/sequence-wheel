@@ -27,7 +27,7 @@ html, body {
 
 body { padding: 28px 18px 48px; }
 
-.shell { width: min(1180px, 100%); margin: 0 auto; }
+.shell { width: min(640px, 100%); margin: 0 auto; display: grid; gap: 16px; }
 
 .hero { margin-bottom: 22px; }
 .eyebrow {
@@ -45,13 +45,6 @@ h1 {
   letter-spacing: -0.03em;
 }
 .lede { margin: 8px 0 0; color: var(--muted); max-width: 46ch; }
-
-.layout {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 260px;
-  gap: 16px;
-  align-items: start;
-}
 
 .panel {
   background: color-mix(in srgb, var(--panel) 92%, black);
@@ -130,6 +123,25 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .add-form button { background: var(--accent); color: white; }
 
 .actions { display: grid; gap: 8px; margin-top: 14px; }
+.stage-actions { grid-template-columns: 1.4fr 1fr 1fr; }
+.order-block {
+  margin-top: 16px;
+  text-align: left;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+}
+.round-roster {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+}
+body.round-started .participant-edit,
+body.round-started .names-panel .hint.tight,
+body.round-started #preset-btn { display: none; }
+body.round-started .names-panel { padding-top: 14px; padding-bottom: 14px; }
+body.round-started .round-roster { display: block; }
 .hint { min-height: 1.2em; margin: 10px 0 0; color: var(--muted); font-size: 13px; }
 .hint.tight { margin: 0 0 10px; min-height: 0; }
 .tag {
@@ -168,7 +180,7 @@ canvas:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; bord
   display: flex;
   gap: 10px;
   align-items: center;
-  background: var(--bg-2);
+  background: var(--panel);
   border-radius: 12px;
   padding: 10px 12px;
 }
@@ -205,9 +217,9 @@ canvas:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; bord
   clip: rect(0 0 0 0);
 }
 
-@media (max-width: 960px) {
-  .layout { grid-template-columns: 1fr; }
-  .stage { order: -1; }
+@media (max-width: 560px) {
+  .stage-actions { grid-template-columns: 1fr; }
+  .wheel-wrap { width: min(100%, 360px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

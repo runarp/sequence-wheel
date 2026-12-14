@@ -16,14 +16,46 @@
         <p class="lede">Choose who is in this round, then click the wheel to spin. Each stop takes one name off the wheel and adds it to the order.</p>
       </header>
 
-      <section class="layout">
-        <aside class="panel names-panel">
-          <div class="panel-head">
-            <h2>Participants</h2>
-            <button type="button" class="text-btn" id="preset-btn">Reset family</button>
-          </div>
-          <p class="hint tight">Luke, Axel, and Neo start selected. Sol is optional.</p>
+      <section class="panel stage">
+        <p class="status" id="status">Ready to pick 1st</p>
+        <div class="wheel-wrap">
+          <canvas id="wheel" width="640" height="640" role="button" tabindex="0" aria-label="Click the wheel to spin"></canvas>
+        </div>
+        <p class="wheel-hint" id="wheel-hint">Click the wheel to spin</p>
+        <p class="now" id="now" aria-live="polite"></p>
 
+        <div class="order-block">
+          <div class="panel-head">
+            <h2>Order</h2>
+            <button type="button" class="text-btn" id="copy-btn" disabled>Copy</button>
+          </div>
+          <ol class="order-list" id="order-list">
+            <li class="empty">The order appears here as the wheel stops.</li>
+          </ol>
+        </div>
+
+        <div class="actions stage-actions">
+          <button type="button" class="primary" id="generate-btn">Generate order</button>
+          <button type="button" class="ghost" id="spin-btn">Spin next</button>
+          <button type="button" class="ghost" id="reset-btn">Reset wheel</button>
+        </div>
+        <p class="hint" id="hint">Need at least two selected names.</p>
+
+        <div class="history" id="history-wrap" hidden>
+          <h3>Recent orders</h3>
+          <ul id="history-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel names-panel" id="names-panel">
+        <div class="panel-head">
+          <h2>Participants</h2>
+          <button type="button" class="text-btn" id="preset-btn">Reset family</button>
+        </div>
+        <p class="hint tight">Luke, Axel, and Neo start selected. Sol is optional.</p>
+        <p class="round-roster" id="round-roster" hidden></p>
+
+        <div class="participant-edit" id="participant-edit">
           <ul class="name-list" id="name-list" aria-label="Participants to include"></ul>
 
           <form class="add-form" id="add-form">
@@ -35,37 +67,7 @@
           <label class="paste-label" for="paste-input">Or paste a list</label>
           <textarea id="paste-input" rows="3" placeholder="One name per line, or separated by commas"></textarea>
           <button type="button" class="ghost" id="paste-btn">Use pasted names</button>
-
-          <div class="actions">
-            <button type="button" class="primary" id="generate-btn">Generate order</button>
-            <button type="button" class="ghost" id="spin-btn">Spin next</button>
-            <button type="button" class="ghost" id="reset-btn">Reset wheel</button>
-          </div>
-          <p class="hint" id="hint">Need at least two selected names.</p>
-        </aside>
-
-        <section class="panel stage">
-          <p class="status" id="status">Ready to pick 1st</p>
-          <div class="wheel-wrap">
-            <canvas id="wheel" width="640" height="640" role="button" tabindex="0" aria-label="Click the wheel to spin"></canvas>
-          </div>
-          <p class="wheel-hint" id="wheel-hint">Click the wheel to spin</p>
-          <p class="now" id="now" aria-live="polite"></p>
-        </section>
-
-        <aside class="panel order-panel">
-          <div class="panel-head">
-            <h2>Order</h2>
-            <button type="button" class="text-btn" id="copy-btn" disabled>Copy</button>
-          </div>
-          <ol class="order-list" id="order-list">
-            <li class="empty">The order appears here as the wheel stops.</li>
-          </ol>
-          <div class="history" id="history-wrap" hidden>
-            <h3>Recent orders</h3>
-            <ul id="history-list"></ul>
-          </div>
-        </aside>
+        </div>
       </section>
     </main>
     <script src="/app.js"></script>

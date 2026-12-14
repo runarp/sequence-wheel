@@ -40,6 +40,7 @@ const pasteInput = document.getElementById("paste-input");
 const pasteBtn = document.getElementById("paste-btn");
 const historyWrap = document.getElementById("history-wrap");
 const historyList = document.getElementById("history-list");
+const rosterEl = document.getElementById("round-roster");
 
 const state = {
   names: loadNames(),
@@ -95,6 +96,10 @@ function selectedNames() {
   return state.names.filter((item) => item.selected).map((item) => item.name);
 }
 
+function startedRound() {
+  return state.sequence.length > 0 || state.spinning || state.auto;
+}
+
 function colorFor(name) {
   const index = Math.max(0, state.names.findIndex((item) => item.name === name));
   return COLORS[index % COLORS.length];
@@ -139,7 +144,7 @@ function renderNames() {
     const box = document.createElement("input");
     box.type = "checkbox";
     box.checked = item.selected;
-    box.disabled = state.spinning || state.auto;
+    box.disabled = startedRound();
     box.addEventListener("change", () => {
       item.selected = box.checked;
       saveNames();
@@ -166,7 +171,7 @@ function renderNames() {
       remove.className = "remove";
       remove.setAttribute("aria-label", `Remove ${item.name}`);
       remove.textContent = "×";
-      remove.disabled = state.spinning || state.auto;
+      remove.disabled = startedRound();
       remove.addEventListener("click", () => {
         state.names.splice(index, 1);
         saveNames();
@@ -232,9 +237,21 @@ function renderHistory() {
   });
 }
 
+function updateRoundUi() {
+  const started = state.sequence.length > 0 || state.spinning || state.auto;
+  document.body.classList.toggle("round-started", started);
+  if (rosterEl) {
+    const picked = selectedNames();
+    rosterEl.textContent = picked.length ? `This round: ${picked.join(", ")}` : "";
+    rosterEl.hidden = !started;
+  }
+}
+
 function updateControls() {
   const selected = selectedNames();
   const busy = state.spinning || state.auto;
+  const started = state.sequence.length > 0 || busy;
+  updateRoundUi();
   const canStart = selected.length >= 2 && !busy;
   generateBtn.disabled = !canStart || (state.sequence.length > 0 && !state.done && state.remaining.length > 0);
   spinBtn.disabled = busy || selected.length < 2 || state.done || (state.remaining.length === 0 && state.sequence.length > 0);
@@ -243,9 +260,10 @@ function updateControls() {
     generateBtn.disabled = true;
   }
   resetBtn.disabled = busy;
-  presetBtn.disabled = busy;
-  pasteBtn.disabled = busy;
-  nameInput.disabled = busy;
+  presetBtn.disabled = busy || started;
+  pasteBtn.disabled = busy || started;
+  nameInput.disabled = busy || started;
+  addForm.querySelector("button").disabled = busy || started;
   canvas.classList.toggle("busy", busy);
   canvas.setAttribute("aria-disabled", busy ? "true" : "false");
 
