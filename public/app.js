@@ -396,6 +396,30 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+function placeLast(resolve) {
+  const winner = state.remaining[0];
+  state.spinning = true;
+  state.wheelNames = [winner];
+  state.highlight = winner;
+  state.sequence.push(winner);
+  state.remaining = [];
+  nowEl.textContent = winner;
+  statusEl.textContent = `${ordinal(state.sequence.length)}: ${winner}`;
+  renderOrder();
+  drawWheel();
+  setBusyUi();
+  window.setTimeout(() => {
+    state.highlight = null;
+    state.spinning = false;
+    state.done = true;
+    statusEl.textContent = "Order complete";
+    saveHistory(state.sequence);
+    drawWheel();
+    setBusyUi();
+    resolve(winner);
+  }, prefersReducedMotion() ? 200 : 750);
+}
+
 function spinOnce() {
   return new Promise((resolve) => {
     prepareRound();
@@ -405,6 +429,10 @@ function spinOnce() {
     }
     if (state.remaining.length === 1 && state.sequence.length === 0) {
       resolve(null);
+      return;
+    }
+    if (state.remaining.length === 1) {
+      placeLast(resolve);
       return;
     }
 
@@ -442,6 +470,10 @@ function spinOnce() {
       drawWheel();
       window.setTimeout(() => {
         state.highlight = null;
+        if (state.remaining.length === 1) {
+          placeLast(resolve);
+          return;
+        }
         state.spinning = false;
         if (state.remaining.length === 0) {
           state.done = true;
