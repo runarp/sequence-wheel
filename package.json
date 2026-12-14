@@ -1,0 +1,10 @@
+{
+  "name": "sequence-wheel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pick a random order with a spinning wheel",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
